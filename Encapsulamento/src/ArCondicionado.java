@@ -1,91 +1,93 @@
-
 public class ArCondicionado {
+    // Atributos Privados
     private String marca, modelo;
     private int temperatura;
     private boolean ligado;
 
-    // construtor vazio
-    public ArCondicionado(){
-
+    // Construtor sem parâmetros
+    public ArCondicionado() {
+        this.marca = "Generico";
+        this.modelo = "Standard";
+        this.temperatura = 24;
+        this.ligado = false;
     }
 
-    // construtor com parâmetros
-    public ArCondicionado(String marca, String modelo, int temperatura, boolean ligado){
+    // Construtor com parâmetros
+    public ArCondicionado(String marca, String modelo, int temperatura) {
         this.setMarca(marca);
-        this.setModelo(modelo);
-        this.setTemperatura(temperatura);
-        this.ligado = ligado;
+        this.modelo = modelo;
+        this.setTemperatura(temperatura); // Usa o setter para validar a temp inicial
+        this.ligado = false;
     }
 
-    // setter temperatura
-    public void setTemperatura(int t){
-        if (t >= 16 && t <= 30){
-            this.temperatura = t;
-        }
-        else System.out.println("Temperatura fora da faixa");
-    }
-
-    public int getTemperatura(){
-        return this.temperatura;
-    }
-
-    // setter marca
-    public void setMarca(String m){
-        if (m.length() >= 3){
-            this.marca = m;
+    // Getters e Setters
+    public String getMarca() { return marca; }
+    public void setMarca(String marca) {
+        if (marca.length() >= 3){
+            this.marca = marca;
         }
         else System.out.println("Marca inválida");
     }
 
-    public String getMarca(){
-        return this.marca;
-    }
+    public String getModelo() { return modelo; }
+    public void setModelo(String modelo) { this.modelo = modelo; }
 
-    // setter modelo
-    public void setModelo(String modelo){
-        this.modelo = modelo;
-    }
+    public int getTemperatura() { return temperatura; }
 
-    public String getModelo(){
-        return this.modelo;
-    }
-
-    public void setLigado(boolean ligado){
-        this.ligado = ligado;
-    }
-
-    public boolean isLigado(){
-        return this.ligado;
-    }
-
-    // método público
-    public void ativarModoTurbo(){
-        if (this.verificarCompressor()){
-            System.out.println("Modo turbo ativado!");
-            this.setTemperatura(16);
-        }
-        else System.out.println("Falha no compressor. Turbo não ativado.");
-    }
-
-    // método privado
-    private boolean verificarCompressor(){
-        System.out.println("Verificando compressor...");
-        int randomico = (int)(Math.random() * 10);
-
-        if (randomico > 2){
-            System.out.println("Compressor OK");
-            return true;
-        }
-        else{
-            System.out.println("Falha no compressor");
-            return false;
+    public void setTemperatura(int temperatura) {
+        // Regra de Ouro: Validação de faixa de temperatura
+        if (temperatura >= 16 && temperatura <= 30) {
+            this.temperatura = temperatura;
+        } else {
+            System.out.println("Erro: Temperatura " + temperatura + "°C inválida (Permitido: 16°C a 30°C).");
         }
     }
 
-    public String toString(){
-        return "Marca: " + marca +
-                "\nModelo: " + modelo +
-                "\nTemperatura: " + temperatura +
-                "\nLigado: " + ligado;
+    public boolean isLigado() { return ligado; }
+    public void setLigado(boolean ligado) { this.ligado = ligado; }
+
+    // Métodos Públicos
+    public void ligar() {
+        if (!this.ligado) {
+            this.ligado = true;
+            System.out.println("Aparelho ligado.");
+        }
+    }
+
+    public void desligar() {
+        if (this.ligado) {
+            this.ligado = false;
+            System.out.println("Aparelho desligado.");
+        }
+    }
+
+    public void ajustarTemperatura(int novaTemp) {
+        if (this.ligado) {
+            this.setTemperatura(novaTemp);
+        } else {
+            System.out.println("Aviso: Ligue o aparelho antes de ajustar a temperatura.");
+        }
+    }
+
+    public void modoTurbo() {
+        if (this.ligado) {
+            this.processarResfriamentoRapido();
+        } else {
+            System.out.println("Aviso: Não é possível ativar Modo Turbo com o aparelho desligado.");
+        }
+    }
+
+    // Método Privado (Lógica interna escondida)
+    private void processarResfriamentoRapido() {
+        System.out.println("Aumentando rotação do compressor...");
+        System.out.println("Ligando ventilação máxima...");
+        this.setTemperatura(16); // Força a temperatura mínima permitida
+    }
+
+    @Override
+    public String toString() {
+        return "ArCondicionado [" + marca + " " + modelo +
+                " | Temp: " + temperatura + "°C" +
+                " | Status: " + (ligado ? "Ligado" : "Desligado") + "]";
     }
 }
