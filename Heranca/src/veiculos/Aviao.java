@@ -12,7 +12,7 @@ Atributo próprio: altitudeMax (float).
 Anule o método mover(): Deve imprimir "Avião voando a [velocidade] km/h e [altitude] metros".
 Anule o método abastecer(): Deve imprimir "Abastecendo com querosene de aviação".*/
 public class Aviao extends Veiculo{
-    public float altitudeMax;
+    private float altitudeMax;
 
     public Aviao(){
         super();

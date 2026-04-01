@@ -9,8 +9,8 @@ Método mover(): Deve imprimir "Veículo se movendo...".
 Método abastecer(): Deve imprimir "Veículo reabastecendo...".
 */
 public class Veiculo {
-    public String marca, modelo;
-    public float velocidade;
+    protected String marca, modelo;
+    protected float velocidade;
 
     public Veiculo(){
     }

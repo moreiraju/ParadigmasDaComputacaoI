@@ -4,7 +4,7 @@ Atributo próprio: autonomiaBateria (int).
 Anule o método mover(): Deve imprimir "Carro elétrico movendo-se silenciosamente".
 Anule o método abastecer(): Deve imprimir "Recarregando bateria em posto de carga rápida".*/
 public class CarroEletrico extends Veiculo{
-    public int autonomiaBateria;
+    private int autonomiaBateria;
 
     public CarroEletrico(){
         super();
