@@ -33,7 +33,7 @@ public class Aviao extends Veiculo{
 
     @Override
     public void mover(){
-        System.out.println("Avião voando a " + super.velocidade + " km/h e " + altitudeMax + " metros.");
+        System.out.println("Avião voando a " + this.velocidade + " km/h e " + this.altitudeMax + " metros.");
     }
 
     @Override
