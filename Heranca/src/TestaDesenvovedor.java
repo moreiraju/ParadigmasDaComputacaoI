@@ -16,9 +16,13 @@ public class TestaDesenvovedor {
         exibir(sn1);
 
         ArrayList<Desenvolvedor> empresa = new ArrayList<Desenvolvedor>();
+        //adicionando os devs no vetor
         empresa.add(jr1);
         empresa.add(pl1);
         empresa.add(sn1);
+        for(Desenvolvedor dev : empresa){
+            exibir(dev);
+        }
     }
 
 }
